@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Witnesses.Kids — "You will be my witnesses." Acts 1:8</title>
+  <meta property="og:title" content="Witnesses.Kids — Acts 1:8" />
+  <meta property="og:description" content="A Sunday school kids' video series about what it actually means to obey Matthew 18:3 — and what the adults watching forgot." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #060a14;
+      --bg2: #0a1020;
+      --bg3: #0e1628;
+      --border: rgba(255,255,255,0.07);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.68);
+      --dim: rgba(255,255,255,0.5);
+      --grad-start: #E8FF5A;
+      --grad-mid: #4FE0A0;
+      --grad-end: #4F8EF7;
+      --green: #4FE0A0;
+      --blue: #4F8EF7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      background: var(--bg2);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 0 0 6px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    a:focus-visible, .btn-primary:focus-visible {
+      outline: 2px solid var(--grad-mid);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    section { scroll-margin-top: 80px; }
+
+    .grad {
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(6,10,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-wordmark span { color: var(--blue); }
+
+    .nav-toggle-input { display: none; }
+    .nav-toggle-btn { display: none; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--text); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .hero, section { padding-left: 20px; padding-right: 20px; }
+
+      .nav-toggle-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        z-index: 110;
+      }
+      .nav-toggle-btn span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: var(--text);
+        border-radius: 2px;
+        transition: transform 0.2s, opacity 0.2s;
+      }
+      nav ul {
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+      }
+      nav ul li { width: 100%; }
+      nav ul a { display: block; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+      .nav-toggle-input:checked ~ ul { max-height: 400px; }
+      .nav-toggle-input:checked ~ .nav-toggle-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav-toggle-input:checked ~ .nav-toggle-btn span:nth-child(2) { opacity: 0; }
+      .nav-toggle-input:checked ~ .nav-toggle-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 76px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .hero-verse {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--dim);
+      max-width: 500px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--grad-start), var(--grad-mid));
+      color: #060a14;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    .hero-note { font-size: 13px; color: var(--dim); letter-spacing: 0.3px; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); margin: 0 48px; }
+
+    /* ── SECTION ── */
+    section { padding: 96px 48px; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 65ch;
+      margin-bottom: 56px;
+      line-height: 1.6;
+    }
+
+    /* ── CONTENT CARDS ── */
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .content-card { background: var(--bg2); padding: 32px 28px; }
+    .content-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .content-card p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+
+    /* ── FORMAT STEPS ── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 24px;
+      padding: 28px;
+      background: var(--bg2);
+    }
+
+    .step-num { font-size: 13px; font-weight: 700; color: var(--dim); padding-top: 2px; }
+    .step-name { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .step-desc { font-size: 16px; color: var(--muted); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    footer p { font-size: 13px; color: var(--dim); }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<nav aria-label="Primary">
+  <a href="#" class="nav-wordmark">witnesses<span>.kids</span></a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input" />
+  <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </label>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#core">Theological Core</a></li>
+    <li><a href="#format">The Format</a></li>
+    <li><a href="#setting">Setting</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Of All Nations Ministries · Pre-Production · June 2026</p>
+  <h1 class="grad">Witnesses.</h1>
+  <p class="hero-sub">
+    A group of Sunday school children discover what it actually means to obey Matthew 18:3 —
+    and in doing so, show the adults watching what they forgot.
+  </p>
+  <p class="hero-verse">"You will be my witnesses." — Acts 1:8</p>
+  <div class="hero-cta">
+    <a href="#about" class="btn-primary">Learn more →</a>
+  </div>
+  <p class="hero-note" style="margin-top:24px;">Antediluvian Kids — Sunday School Series · Ages 6–12 · YouTube &amp; TikTok</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About the series</p>
+  <h2>Childlike is not the<br>same as childish.</h2>
+  <p class="section-intro">
+    Paul says "put away childish things." Jesus says "become like little children." These appear
+    to contradict — they do not. Childlike trust matures into wisdom; it is never replaced by it.
+    Set in Durango, Colorado, Witnesses follows a reluctant Sunday school teacher and the children
+    in her class as they learn to observe, discern, and report on Scripture at work in their own
+    lives — without ever weaponizing what they see.
+  </p>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>The Teacher</h3>
+      <p>Recently divorced, believing God is real but no longer believing He is for her. Called anyway. Equipped along the way.</p>
+    </div>
+    <div class="content-card">
+      <h3>The Classroom</h3>
+      <p>9–13 kids on any given Sunday, ages 6–12, combined grades — the real, fluid, small-town Sunday school room.</p>
+    </div>
+    <div class="content-card">
+      <h3>The Week</h3>
+      <p>Children live out the teaching Monday through Saturday, collecting observations without knowing that's what they're doing until Sunday comes.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THEOLOGICAL CORE -->
+<section id="core">
+  <p class="section-label">The theological core</p>
+  <h2>No separation.</h2>
+  <p class="section-intro">
+    The title carries a double meaning: no separation between childlike faith and adult wisdom —
+    and no separation from God's love (Romans 8:38-39). The series recovers a lost skill: observing
+    human behavior, drawing a spiritual conclusion, and sharing the insight without exposing or
+    weaponizing the person. Gossip is the corrupted version of that skill. Witnesses models the
+    uncorrupted version, through children — and the adults watching realize what they've lost.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORMAT -->
+<section id="format">
+  <p class="section-label">The episode format</p>
+  <h2>Every episode,<br>the same shape.</h2>
+  <p class="section-intro">
+    The audience learns to anticipate the structure. That anticipation is part of the discipleship.
+  </p>
+  <div class="steps">
+    <div class="step-row">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-name">Cold Open — Anchor Verse</div>
+        <div class="step-desc">The episode's Scripture verse appears on screen. No context, no explanation. Kids think: that's about me. Adults think: I don't fully understand that.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-name">What Did You See?</div>
+        <div class="step-desc">Children report what they saw as evidence Scripture is at work — observational, not accusatory. The No-Names Rule: they describe the pattern, never the person.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-name">This Week's Teaching</div>
+        <div class="step-desc">Mrs. Caldwell teaches from the anchor verse. A student raises the reasonable carnal counterargument. Four key points go on the board.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">04</div>
+      <div>
+        <div class="step-name">The Week</div>
+        <div class="step-desc">One or two children are followed through their days, living the four points without knowing it — internalizing before they can articulate it.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">05</div>
+      <div>
+        <div class="step-name">Verse Reprise</div>
+        <div class="step-desc">The same verse from the cold open returns, unnarrated. It means something different the second time.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">06</div>
+      <div>
+        <div class="step-name">Episode Close</div>
+        <div class="step-desc">This Sunday's callback, and next week's verse tease — the reason the audience comes back.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SETTING -->
+<section id="setting">
+  <p class="section-label">Setting</p>
+  <h2>Durango, Colorado.</h2>
+  <p class="section-intro">
+    A small mountain town of about 19,500 in the San Juan Mountains — ancient, specific, and
+    visually unlike anywhere else in children's animation. The Animas River runs through it;
+    Rio de las Animas Perdidas, "the River of Lost Souls," is its historical Spanish name.
+    Animas Valley Church sits in that valley. Mesa Verde Elementary — home of the Bighorns,
+    named for one of the most ancient landmarks in the American Southwest — anchors the kids'
+    world outside the classroom.
+  </p>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>The Classroom</h3>
+      <p>9–13 kids on a given Sunday, ages 6–12, combined grades, at least 3 volunteer teachers — small-town Sunday school as it actually runs.</p>
+    </div>
+    <div class="content-card">
+      <h3>The Families</h3>
+      <p>Generational ranching families, remote-worker transplants, entrepreneurial dreamers, service workers, and Fort Lewis College families — a real cross-section of a mountain town.</p>
+    </div>
+    <div class="content-card">
+      <h3>All Nations, Literally</h3>
+      <p>A foreign exchange student joins each season from a different region of the world — unfiltered by American cultural Christianity, asking the question no one else would.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <p class="section-label">Who's in the room</p>
+  <h2>The class.</h2>
+  <p class="section-intro">
+    A small cast the audience gets to know across seasons — each one further along, or further behind, than the adults think.
+  </p>
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>The Teacher</h3>
+      <p>Recently divorced. Believes God is real, isn't sure He's for her anymore. Called to teach anyway — and equipped along the way, one Sunday at a time.</p>
+    </div>
+    <div class="content-card">
+      <h3>The Anchor Kid</h3>
+      <p>Eight years old, curious, literal. Takes Scripture at face value because no one's taught him not to yet. The child the adult audience recognizes as who they used to be.</p>
+    </div>
+    <div class="content-card">
+      <h3>The Anchor Kid's Dad</h3>
+      <p>A good man, distracted, carrying the weight of adulthood visibly — a quiet picture of what self-reliance does to a person over decades.</p>
+    </div>
+    <div class="content-card">
+      <h3>The Student Roster</h3>
+      <p>Four to six kids with distinct personalities — some deep, some literal, some funny, all more spiritually perceptive than the adults around them.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2>Let's talk.</h2>
+  <p class="section-intro">
+    Witnesses is a project of Of All Nations Ministries, Inc. For inquiries, reach us at
+    <a href="mailto:hello@witnesses.kids" style="color:var(--text); text-decoration:underline;">hello@witnesses.kids</a>.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Of All Nations Ministries, Inc. · Witnesses.Kids · Pre-Production</p>
+  <p>"You will be my witnesses." — Acts 1:8</p>
+</footer>
+
+</body>
+</html>
