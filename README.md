@@ -1,9 +1,8 @@
 # Witnesses.Kids
 
 This repository contains the source for [witnesses.kids](https://witnesses.kids) — the site for
-**Witnesses**, an Antediluvian Kids Sunday school video series produced by Of All Nations
-Ministries, Inc. The site is a single static HTML page served directly via GitHub Pages, no
-build step required.
+**Witnesses**, a Sunday school kids' video series produced by Of All Nations Ministries, Inc.
+The site is a single static HTML page served directly via GitHub Pages, no build step required.
 
 ## Live Site
 
